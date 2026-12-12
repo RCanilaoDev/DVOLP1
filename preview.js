@@ -35,11 +35,11 @@ form.forEach((item, index) => {
     event.preventDefault();
     if (index !== current || !item.reportValidity()) return;
     if (!index && item.elements.cost.value === "unsupported") {
-      finish("The online form has no matching repair-cost range for that answer. If your estimate is pending, return when you have it. For an estimate under $1,000, ask support@dvoptics.com how to proceed.");
+      finish("This form requires a repair estimate of at least $1,000. If you’re waiting for an estimate, you can come back once you have it.");
     } else if (index < 3) {
       show(index + 1);
     } else if (code.value === "482619") {
-      finish("Preview complete. In the live flow, DV Optics returns a decision here. A qualified visitor continues directly to DV Optics to set up their account.");
+      finish("Preview complete. No request was sent. In the live version, you’ll see whether your car qualifies for review. If it does, you can continue to the claim questionnaire.");
     } else {
       error.textContent = "Use the six-digit sample code shown above.";
       code.focus();
