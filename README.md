@@ -1,6 +1,6 @@
-# Auto Value Cash Now
+# Lost Auto Value
 
-A preview of the diminished value eligibility check for autovaluecashnow.com.
+A preview of the diminished value eligibility check for Lost Auto Value.
 
 Choose **Fill example**, continue through the four steps, then enter the sample code shown on the verification screen. This demo uses sample data in your browser. It sends no emails or requests for review.
 
