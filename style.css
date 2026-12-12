@@ -25,7 +25,7 @@ button:disabled{opacity:.6;cursor:wait}
 .hero h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.055em}
 .hero h1{font-size:clamp(3.2rem,5.9vw,6.5rem);font-weight:800;margin:23px 0 20px}
 .hero p strong{white-space:nowrap}
-.hero h1 em{font-style:normal;color:#ff4961}
+.hero h1 em{font-style:italic;color:#ff4961}
 .hero p{font-size:1.08rem;color:#e1e1e3;max-width:min(410px,44vw);margin:0 0 26px}
 .btn{border:0;color:white;background:#c81134;padding:13px 23px;border-radius:4px;display:inline-flex;font-weight:750;align-items:center;justify-content:center}
 .btn:hover{background:#a70b2a}
