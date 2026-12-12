@@ -10,9 +10,8 @@ button:disabled{opacity:.6;cursor:wait}
 .wrap{width:min(1264px,calc(100% - 9vw));margin:auto}
 .nav,.foot,.formactions,.overline,.choices{display:flex;align-items:center}
 .nav{height:78px;gap:24px}
-.brand{display:block;width:clamp(270px,25vw,345px);flex:none}
-.brand picture,.brand img{display:block;width:100%;height:auto}
-.brand img{aspect-ratio:468.4/46}
+.brand{display:block;width:clamp(215px,20vw,256px);flex:none}
+.brand img{display:block;width:100%;height:auto}
 .nav nav{white-space:nowrap;display:flex;align-items:center;gap:30px;margin-left:auto;font-size:.9rem;font-weight:650}
 .navcta{border:1px solid #222;padding:9px 17px;border-radius:4px}
 .hero{overflow:hidden;position:relative;background:#111214;color:white}
@@ -68,15 +67,14 @@ input[type=radio],input[type=checkbox]{accent-color:#ba1232}
 .faq details{border-top:1px solid #cacbd0;padding:16px 0}
 .faq summary{font-weight:680}
 .foot{padding-block:32px;gap:20px 30px;color:#fafafa;justify-content:space-between;flex-wrap:wrap}
-.foot .brand{width:min(100%,275px)}
+.foot .brand{width:min(100%,236px);padding:9px 15px 12px;background:white;border-radius:4px}
 .foot p{font-size:.875rem;color:#cbcbcd;margin:0}
 .foot .domain{font-size:.95rem;font-weight:650;letter-spacing:-.015em}
 footer{background:#17181c}
 .skip{position:absolute;left:-100vw}
 .skip:focus{left:10px;top:10px;z-index:10;background:white;padding:8px}
 @media(max-width:760px){.nav{height:70px;gap:12px}
-.nav .brand{width:clamp(141px,44vw,182px);min-width:0;flex:0 1 auto}
-.nav .brand img{aspect-ratio:239.2/50}
+.nav .brand{width:clamp(145px,50vw,214px);min-width:0;flex:0 1 auto}
 .nav nav>a:not(.navcta){display:none}
 .navcta{font-size:.875rem;padding:9px 10px}
 .car{width:100%;height:clamp(228px,62vw,340px);top:auto;object-position:67% 48%}
