@@ -85,6 +85,7 @@ input[type=radio],input[type=checkbox]{accent-color:#ba1232}
 .definition-copy p a:hover{color:#ff8495}
 .definition-copy .btn{gap:.38em;margin-top:1.35em;padding:.73em 1.4em}
 .definition-copy .btn span{font-size:1.25em;line-height:1}
+#questions{background:radial-gradient(circle at center,#fff 0%,#f1f1f2 50%,#d8d9dd 100%)}
 .faq details{border-top:1px solid #cacbd0;padding:16px 0}
 .faq summary{font-weight:680}
 .foot{padding-block:32px;gap:20px 30px;color:#fafafa;justify-content:space-between;flex-wrap:wrap}
