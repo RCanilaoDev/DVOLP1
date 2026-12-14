@@ -13,7 +13,7 @@
   <meta property="og:description" content="Did your car lose resale value after an accident? Check whether you qualify for a diminished value review without selling your car.">
   <meta property="og:type" content="website">
   <link rel="icon" href="./favicon.svg?v=7" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=10">
+  <link rel="stylesheet" href="./style.css?v=11">
   <link rel="preload" as="image" href="./vehicle.webp">
   <script defer src="./preview.js?v=3"></script>
 </head>
@@ -38,15 +38,28 @@
     <article><span class="num">03</span><h3>See if you qualify</h3><p>A claims review provider checks your eligibility. If your car qualifies, you can continue to the claim questionnaire.</p></article>
   </div></div></section>
 <section id="diminished-value" class="definition" aria-labelledby="definition-title">
-  <img class="definition-backdrop" src="./diminished-value-wide.webp" alt="A woman studies a repair estimate beside the dented rear bumper of a silver sedan." width="2022" height="778" loading="lazy" decoding="async">
-  <div class="definition-heading">
+  <svg class="definition-photo" viewBox="0 0 868 608" preserveAspectRatio="xMaxYMid slice" role="img" aria-labelledby="estimate-description">
+    <title id="estimate-description">A woman reads a repair estimate beside a silver sedan with a dented bumper.</title>
+    <defs>
+      <!-- Frame the photo along the bumper so it extends into the text panel. -->
+      <clipPath id="estimate-photo">
+        <path d="M0 0H753V380 Q771 388 809 418 L834 424 Q842 425 847 436 Q857 441 855 455 L855 466 Q866 480 859 519 Q861 533 847 535 L836 537 L840 541 L828 546 Q824 568 777 562 L771 561 L765 544 L753 545 V608H0Z"/>
+      </clipPath>
+      <radialGradient id="tire-shadow">
+        <stop stop-opacity=".85"/>
+        <stop offset="1" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="748" cy="574" rx="118" ry="26" fill="url(#tire-shadow)"/>
+    <image href="./after-repairs.webp" width="1623" height="608" clip-path="url(#estimate-photo)"/>
+  </svg>
+  <div class="definition-copy">
     <span class="overline"><i></i> After the repairs</span>
     <h2 id="definition-title">What is <span>Diminished Value?</span></h2>
-  </div>
-  <div class="definition-copy">
     <p>Even after quality repairs, an accident on a vehicle’s history can lower what buyers or dealers are willing to pay compared to an undamaged vehicle. That lost market value is <strong>diminished value</strong>.</p>
     <p>Because insurers rarely volunteer diminished value payouts on their own, drivers often overlook it and leave real vehicle equity on the table.</p>
     <p>With <strong>LOST AUTO VALUE</strong>, vehicle owners can <a href="#check">check whether they may qualify</a> for compensation after a crash and take a straightforward step toward recovering the cash value their vehicle lost.</p>
+    <a class="btn" href="#check">Check whether you qualify <span aria-hidden="true">→</span></a>
   </div>
 </section>
 <section id="questions" class="wrap faq"><div><span class="overline"><i></i> FAQ</span><h2>Common questions.</h2></div><div>
