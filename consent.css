@@ -1,5 +1,5 @@
 /* My Lost Auto Value consent controls. No external resources. */
-#mlav-cookie-notice[hidden],#mlav-cookie-recordings-row[hidden]{display:none!important}
+#mlav-cookie-notice[hidden]{display:none!important}
 .mlav-cookie-notice,.mlav-cookie-settings{color:#f6f6f7;background:linear-gradient(145deg,#27282e,#17181c 68%);border:1px solid #55565f;border-radius:12px;box-shadow:0 10px 40px #0005;padding:20px;font: .9rem/1.45 Inter,"Helvetica Neue",Arial,sans-serif}
 .mlav-cookie-notice{position:fixed;z-index:100;left:clamp(12px,1.6vw,23px);bottom:clamp(12px,2.2vw,22px);width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
 .mlav-cookie-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}

@@ -7,20 +7,20 @@
   const notice = document.getElementById('mlav-cookie-notice');
   const modal = document.getElementById('mlav-cookie-settings');
   const analytics = document.getElementById('mlav-cookie-analytics');
-  const recordings = document.getElementById('mlav-cookie-recordings');
-  const recordingRow = document.getElementById('mlav-cookie-recordings-row');
-  // Never record the intake page. Preview only simulates the user choices.
-  const recordingAvailable = preview || Boolean(config.clarityId && !document.querySelector('#intake, form'));
-  recordingRow.hidden = !recordingAvailable;
   if (!preview) document.querySelectorAll('.mlav-cookie-preview').forEach(el => { el.hidden = true; });
-  let chosen = null, opener = null, gtmLoaded = false, clarityLoaded = false;
-  const noTracking = { analytics: false, recordings: false };
+  let chosen = null, opener = null, gtmLoaded = false;
+  const noTracking = { analytics: false };
   function read() {
     try {
       const saved = JSON.parse(localStorage.getItem(key));
       if (saved && Number.isFinite(saved.expires) && saved.expires > Date.now() &&
-          typeof saved.analytics === 'boolean' && typeof saved.recordings === 'boolean') {
-        return { analytics: saved.analytics, recordings: saved.recordings };
+          typeof saved.analytics === 'boolean') {
+        const value = { analytics: saved.analytics, expires: saved.expires };
+        // Keep the existing analytics choice, but drop obsolete preference fields.
+        if (Object.keys(saved).some(field => !Object.hasOwn(value, field))) {
+          try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* Storage unavailable. */ }
+        }
+        return { analytics: saved.analytics };
       }
     } catch (_) { /* No storage: default to off. */ }
     return null;
@@ -55,36 +55,22 @@
     document.head.append(script);
     gtmLoaded = true;
   }
-  function loadClarity() {
-    if (clarityLoaded || !recordingAvailable || !/^[a-z0-9]+$/i.test(config.clarityId || '')) return;
-    window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
-    window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(config.clarityId);
-    document.head.append(script);
-    clarityLoaded = true;
-  }
   function apply(value) {
     if (preview) return; // Preserve preview's existing network and form restrictions.
     if (value.analytics) loadGtm();
-    if (value.recordings) loadClarity();
     const revokeGtm = gtmLoaded && !value.analytics;
-    const revokeClarity = clarityLoaded && !value.recordings;
     // Reload after revocation to remove already-executing vendor scripts.
     if (revokeGtm) { googleConsent(false, 'update'); clearAnalyticsCookies(); }
-    if (revokeClarity) window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
-    if (revokeGtm || revokeClarity) location.reload();
+    if (revokeGtm) location.reload();
   }
   function manage(button) {
     opener = button;
     analytics.checked = Boolean(chosen?.analytics);
-    recordings.checked = recordingAvailable && Boolean(chosen?.recordings);
     modal.showModal();
     modal.querySelector('[data-consent-action="close"]').focus();
   }
   function save(value) {
-    chosen = { analytics: !!value.analytics, recordings: recordingAvailable && !!value.recordings };
+    chosen = { analytics: !!value.analytics };
     persist(chosen);
     notice.hidden = true;
     if (modal.open) modal.close();
@@ -99,9 +85,9 @@
     switch(button.dataset.consentAction) {
       case 'manage': manage(button); break;
       case 'close': modal.close(); break;
-      case 'accept': save({ analytics:true, recordings:true }); break;
+      case 'accept': save({ analytics:true }); break;
       case 'reject': case 'dismiss': save(noTracking); break;
-      case 'save': save({ analytics:analytics.checked, recordings:recordings.checked }); break;
+      case 'save': save({ analytics:analytics.checked }); break;
     }
   }));
   chosen = read();
