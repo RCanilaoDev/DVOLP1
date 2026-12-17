@@ -1,0 +1,17 @@
+# My Lost Auto Value | Measurement and consent
+
+## Preview
+The existing public GitHub Pages site is a sample-only preview. The privacy banner and settings are functional, but `data-preview="true"` prevents every vendor script from loading. The preview's noindex directive, strict content security policy (connect-src 'none'; form-action 'none'), and sample-only form are unchanged. Consent choices are saved in a separate preview-only browser storage key for 180 days. No sample events are submitted as referrals.
+
+## Production implementation checklist (Adam / DV Optics)
+1. Deploy the real secure referral flow and an approved privacy notice; verify consent text against actual processing.
+2. Carry over consent.css, consent.js, banner and dialog markup and the footer settings control. Do not copy the preview's sample code or disable its protections in the preview branch.
+3. Configure the production script element with `data-preview="false" data-gtm-id="GTM-..."`. Use the actual dedicated container ID, not the placeholder. Keep the Clarity ID unset on the intake page. The loader refuses to load Clarity if an intake or form exists. Only enable Clarity on separate approved information pages after strict masking and consent verification.
+4. Align the production Content Security Policy with the exact Google tag endpoints and server-side claim API required. Do not use a wildcard or enable unsafe-inline merely to make a tag work. Do not add the standard unconditional GTM script or noscript iframe, since the custom loader must block Google requests until opt-in.
+5. In GTM, configure one Google tag for the dedicated GA4 web measurement ID. Keep ad storage, ad user data and ad personalization denied. Use basic consent mode; configure analytics_storage as required consent for any analytics tags. Do not install separate unconditional Google or Clarity tags.
+6. Disable GA4 enhanced form interactions, site search and any automatic events that could capture user-entered data. Keep user-provided data collection and advertising features off. Set page_location to a sanitized canonical URL with no query parameters or fragments; report referrer origins only. Do not expose claim values, email, phone, names, accident details, verification codes, identifiers, token values, or API payloads to analytics or dataLayer.
+7. Add explicit allowlisted production events: eligibility_start (first real intake progression), eligibility_step (fixed step numbers/names only), email_verified (successful server response only), generate_lead (confirmed successful production referral only). A client-side click or a preview completion is not a referral. Never emit these events prior to opt-in; do not replay prior form activities after acceptance. Mark generate_lead as a GA4 key event.
+8. Verify fresh visit and rejection generate no Google or Clarity requests/cookies; accept loads only opted-in tags; independent preferences persist; withdrawing analytics prevents further loading; claim flow works with all optional tracking disabled. Check desktop/mobile and Tag Assistant / GA4 DebugView with non-personal test data. Validate URL sanitization and event payloads before launch. No claim records need to be created to test consent.
+9. Verify the Search Console domain property via Adam's DNS access and link it with GA4. Confirm account-level Administrator access for the company's designated Google accounts before handing off ownership.
+
+Reference: https://developers.google.com/tag-platform/security/concepts/consent-mode

@@ -14,6 +14,8 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="./favicon.svg?v=7" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css?v=13">
+  <link rel="stylesheet" href="./consent.css?v=1">
+  <script defer src="./consent.js?v=1" data-preview="true"></script>
   <link rel="preload" as="image" href="./vehicle.webp">
   <script defer src="./preview.js?v=3"></script>
 </head>
@@ -78,8 +80,24 @@
   <div class="wrap foot">
     <a class="brand" href="#top" aria-label="My Lost Auto Value home"><img src="./my-lost-auto-value-logo-dark.svg" alt="My Lost Auto Value" width="1565" height="215"></a>
     <p>Checking eligibility does not guarantee payment.</p>
-    <span class="copyright">© My Lost Auto Value</span>
+    <div class="mlav-footer-privacy"><button type="button" class="mlav-cookie-link" data-consent-action="manage">Cookie settings</button><span class="copyright">© My Lost Auto Value</span></div>
   </div>
 </footer>
+<aside id="mlav-cookie-notice" class="mlav-cookie-notice" aria-labelledby="mlav-cookie-title" hidden>
+  <div class="mlav-cookie-heading"><h2 id="mlav-cookie-title">Your privacy matters.</h2><button type="button" class="mlav-cookie-close" data-consent-action="dismiss" aria-label="Dismiss and keep optional tracking off">×</button></div>
+  <p>May we use optional cookies to understand visits and improve this website? Your eligibility check works without them.</p>
+  <p class="mlav-cookie-preview">Preview only: analytics and recordings are not active.</p>
+  <div class="mlav-cookie-actions"><button type="button" data-consent-action="accept">Accept all</button><button type="button" data-consent-action="reject">Reject all</button></div>
+  <button type="button" class="mlav-cookie-link" data-consent-action="manage">Manage preferences</button>
+</aside>
+<dialog id="mlav-cookie-settings" class="mlav-cookie-settings" aria-labelledby="mlav-settings-title">
+  <div class="mlav-cookie-heading"><h2 id="mlav-settings-title">Cookie settings</h2><button type="button" class="mlav-cookie-close" data-consent-action="close" aria-label="Close without saving">×</button></div>
+  <p>The eligibility check works with optional tracking off. We remember your choices for 180 days in this browser.</p>
+  <div class="mlav-cookie-option"><div><strong>Essential functions</strong><p>Keep the site working and remember your preferences.</p></div><span class="mlav-cookie-always">Always on</span></div>
+  <label class="mlav-cookie-option"><span><strong>Visitor analytics</strong><span class="mlav-cookie-description">Google Analytics measures visits and general website interactions. We do not send claim details or form field values.</span></span><input type="checkbox" id="mlav-cookie-analytics" role="switch" aria-label="Visitor analytics"></label>
+  <label class="mlav-cookie-option" id="mlav-cookie-recordings-row"><span><strong>Heatmaps and session recordings</strong><span class="mlav-cookie-description">Microsoft Clarity may measure clicks and scrolling on informational pages when enabled. The claim intake page is excluded.</span></span><input type="checkbox" id="mlav-cookie-recordings" role="switch" aria-label="Heatmaps and session recordings"></label>
+  <p class="mlav-cookie-preview">This is a sample-only website preview. No optional tracking scripts are loaded, regardless of your choice.</p>
+  <div class="mlav-cookie-actions"><button type="button" data-consent-action="save">Save choices</button><button type="button" data-consent-action="reject">Reject all</button></div>
+</dialog>
 </body>
 </html>

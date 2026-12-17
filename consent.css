@@ -1,0 +1,28 @@
+/* My Lost Auto Value consent controls. No external resources. */
+#mlav-cookie-notice[hidden],#mlav-cookie-recordings-row[hidden]{display:none!important}
+.mlav-cookie-notice,.mlav-cookie-settings{color:#f6f6f7;background:linear-gradient(145deg,#27282e,#17181c 68%);border:1px solid #55565f;border-radius:12px;box-shadow:0 10px 40px #0005;padding:20px;font: .9rem/1.45 Inter,"Helvetica Neue",Arial,sans-serif}
+.mlav-cookie-notice{position:fixed;z-index:100;left:clamp(12px,1.6vw,23px);bottom:clamp(12px,2.2vw,22px);width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.mlav-cookie-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.mlav-cookie-heading h2{font-size:1.2rem;line-height:1.3;letter-spacing:-.025em;margin:0;color:#fff;display:flex;align-items:center;gap:9px}
+.mlav-cookie-heading h2::before{content:"✓";border:1px solid #ff7c8e;color:#ff7c8e;border-radius:50%;width:19px;height:19px;display:inline-grid;place-items:center;font-size:.82rem;flex:none}
+.mlav-cookie-close{background:none;color:#ddd;border:0;font-size:1.55rem;line-height:1;padding:6px 9px}
+.mlav-cookie-notice p,.mlav-cookie-settings p{margin:0 0 12px;color:#d3d3d8}
+.mlav-cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mlav-cookie-actions button{min-height:44px;border:1px solid #d56b7d;background:#a81734;color:#fff;border-radius:5px;padding:8px;font-weight:700;font-size:.88rem}
+.mlav-cookie-actions button:hover{background:#c81134}
+.mlav-cookie-link{color:#ff9bad;background:none;border:0;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:650;padding:6px 0}
+.mlav-cookie-notice>.mlav-cookie-link{display:block;margin:6px auto 0}
+.mlav-cookie-settings{width:min(500px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto}
+.mlav-cookie-settings::backdrop{background:#0008}
+.mlav-cookie-option{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #494a50;padding:14px 0}
+.mlav-cookie-option p,.mlav-cookie-description{display:block;color:#d3d3d8;margin:4px 0 0;font-size:.84rem}
+.mlav-cookie-always{flex:none;color:#ff9bad;font-weight:700;font-size:.78rem}
+.mlav-cookie-option input{appearance:none;width:42px;height:24px;flex:none;border:1px solid #aaa;background:#52535a;border-radius:20px;position:relative;cursor:pointer;margin:0}
+.mlav-cookie-option input::after{content:"";width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;left:3px;top:3px}
+.mlav-cookie-option input:checked{background:#bc1737;border-color:#ff9bad}
+.mlav-cookie-option input:checked::after{left:21px}
+.mlav-cookie-notice :focus-visible,.mlav-cookie-settings :focus-visible,.mlav-footer-privacy :focus-visible{outline:3px solid #ff9bad;outline-offset:3px}
+.mlav-cookie-preview{font-size:.78rem!important;color:#ffc3ce!important}
+.mlav-footer-privacy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+@media(max-width:420px){.mlav-cookie-notice,.mlav-cookie-settings{padding:14px}.mlav-cookie-option{gap:12px}.mlav-cookie-notice{left:12px;bottom:12px}}
+@media(forced-colors:active){.mlav-cookie-option input{appearance:auto}}
